@@ -6,8 +6,8 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/Semana12_Classroom.unity
-    guid: cb21eb59b9d270544b98ba147322072f
+    path: Assets/Scenes/Semana13_LearningInteractions.unity
+    guid: 961a221bfe8cd82409e0ee01cd00e89a
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 54e7bfffd6b6aa04297141cdc7212f14, type: 2}
