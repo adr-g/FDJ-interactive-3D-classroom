@@ -8,6 +8,8 @@ public class Station1 : MonoBehaviour
     public int perguntaAtual = 1;
     public int respostasCertas = 0;
     public int respostasErradas = 0;
+    public int errosPergunta1 = 0;
+    public int errosPergunta2 = 0;
     public bool concluida = false;
     private bool feedbackAtivo = false;
 
@@ -23,13 +25,13 @@ public class Station1 : MonoBehaviour
         if (perguntaAtual == 1)
         {
             gameManager.MostrarMensagem(
-                "Estação 1 - Geometria 3D\n\n" +
+                "Estação 1 - Reconhecimento\n\n" +
                 "Qual dos sólidos tem 6 faces quadradas?");
         }
         else if (perguntaAtual == 2)
         {
             gameManager.MostrarMensagem(
-                "Estação 1 - Geometria 3D\n\n" +
+                "Estação 1 - Reconhecimento\n\n" +
                 "Qual dos sólidos tem uma base quadrada\n" +
                 "e 4 faces triangulares?");
         }
@@ -75,6 +77,12 @@ public class Station1 : MonoBehaviour
         {
             respostasErradas++;
             Debug.Log("Resposta incorreta!");
+
+            if (perguntaAtual == 1)
+                errosPergunta1++;
+
+            if (perguntaAtual == 2)
+                errosPergunta2++;
 
             gameManager.MostrarMensagem("<color=red>Resposta incorreta!</color>\n\n" + "Tenta novamente.");
 

@@ -8,6 +8,9 @@ public class Feedback : MonoBehaviour
     private Renderer objetoRenderer;
     private Material materialOriginal;
 
+    public AudioClip somCorreto;
+    public AudioClip somErrado;
+
     void Awake()
     {
         objetoRenderer = GetComponent<Renderer>();
@@ -19,6 +22,8 @@ public class Feedback : MonoBehaviour
         CancelInvoke(nameof(RestaurarMaterial));
 
         objetoRenderer.sharedMaterial = correto ? materialCorreto : materialErrado;
+
+        GetComponent<AudioSource>().PlayOneShot(correto ? somCorreto : somErrado);
 
         Invoke(nameof(RestaurarMaterial), 2f);
     }

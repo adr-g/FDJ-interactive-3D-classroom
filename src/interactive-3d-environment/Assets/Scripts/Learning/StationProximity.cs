@@ -4,7 +4,8 @@ public class StationProximity : MonoBehaviour
 {
     public Transform playerCamera;
     public GameObject guidanceVFX;
-    public Station1 station1;
+    public GameManager gameManager;
+    public int numeroEstacao = 1;
     public float distanciaAtivacao = 1f;
 
     public bool jogadorPerto = false;
@@ -12,9 +13,10 @@ public class StationProximity : MonoBehaviour
     void Update()
     {
         //desativar o vfx se a estação estiver concluída
-        if (station1.concluida)
+        if (gameManager.EstacaoAtiva != numeroEstacao)
         {
             guidanceVFX.SetActive(false);
+            jogadorPerto = false;
             return;
         }
 
@@ -32,7 +34,15 @@ public class StationProximity : MonoBehaviour
         //mostrar a pergunta quando o jogador entra na zona
         if (perto && !jogadorPerto)
         {
-            station1.MostrarPergunta();
+            if (numeroEstacao == 1)
+            {
+                gameManager.station1.MostrarPergunta();
+            }
+            else if (numeroEstacao == 2)
+            {
+                gameManager.station2.MostrarPergunta();
+            }
+
         }
 
         jogadorPerto = perto;
